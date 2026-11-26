@@ -1,55 +1,59 @@
-# 🔐 QuantumSafe-SMB-Link
+<p align="center"><img src=".github/banner.svg" width="100%" alt="QuantumSafe-SMB-Link: hybrid post-quantum handshake"/></p>
 
-A Rust implementation of a **hybrid post-quantum handshake** for securing file-sharing (SMB-style) links. It combines classical **X25519** with **Kyber-768**, so the session stays secure as long as *either* scheme holds.
+<p align="center">
+  <img src="https://img.shields.io/badge/RUST-2021-061219?style=flat-square&logo=rust&logoColor=ffb547&labelColor=061219&color=3fd1c9" alt="Rust 2021"/>
+  <img src="https://img.shields.io/badge/KEM-KYBER--768-061219?style=flat-square&labelColor=061219&color=ffb547" alt="Kyber-768"/>
+  <img src="https://img.shields.io/badge/SIG-DILITHIUM-061219?style=flat-square&labelColor=061219&color=3fd1c9" alt="Dilithium"/>
+</p>
 
-![Rust](https://img.shields.io/badge/Rust-2021-000000?style=flat-square&logo=rust)
-![Kyber](https://img.shields.io/badge/KEM-Kyber--768-6d28d9?style=flat-square)
-![Dilithium](https://img.shields.io/badge/Signatures-Dilithium-2563eb?style=flat-square)
+## ◈ Mission brief
 
-## How it works
+A large enough quantum computer could break the key exchanges that protect today's file-sharing links. QuantumSafe-SMB-Link runs a **hybrid handshake**: classical **X25519** and post-quantum **Kyber-768** side by side. The session stays secure as long as either one holds.
+
+## ◈ Handshake sequence
 
 ```
-Client                                   Server
-  │  ClientHello (X25519 pub, Kyber pub)   │
-  │ ─────────────────────────────────────▶ │  encapsulate + ECDH
-  │  ServerHello (X25519 pub, Kyber ct)    │
-  │ ◀───────────────────────────────────── │
-  │  decapsulate + ECDH                    │
-  │                                        │
-  └── HKDF-SHA256(transcript hash) ──▶ TX / RX keys ──▶ ChaCha20-Poly1305
+CLIENT                                          SERVER
+  │  ClientHello  ▸ x25519_pub · kyber_pub        │
+  │ ───────────────────────────────────────────▶  │  encapsulate + ECDH
+  │  ServerHello  ▸ x25519_pub · kyber_ct         │
+  │ ◀───────────────────────────────────────────  │
+  │  decapsulate + ECDH                           │
+  │                                               │
+  └─▶ HKDF-SHA256( transcript hash ) ─▶ TX / RX keys ─▶ ChaCha20-Poly1305
 ```
 
-1. Both sides exchange X25519 and Kyber-768 key material.
-2. The shared secrets are combined and run through **HKDF-SHA256**, salted with a hash of the handshake transcript.
-3. Each side derives matching transmit/receive keys for **ChaCha20-Poly1305** encryption.
-4. **Dilithium** signatures are available for authenticating the handshake.
+| Stage | What happens |
+|---|---|
+| `01 · exchange` | Both sides trade X25519 and Kyber-768 key material |
+| `02 · derive` | Shared secrets go through HKDF-SHA256, salted with the transcript hash |
+| `03 · split` | Each side gets matching transmit and receive keys |
+| `04 · seal` | Traffic is encrypted with ChaCha20-Poly1305; Dilithium can sign the hellos |
 
-## Project layout
+## ◈ Ship systems
 
-| Path | Purpose |
+| Module | Role |
 |---|---|
 | `src/main.rs` | Runs the full handshake end to end |
-| `src/kem.rs` | Hybrid KEM / ECDH layer (`ClientHello`, `ServerHello`) |
+| `src/kem.rs` | Hybrid KEM and ECDH layer (`ClientHello`, `ServerHello`, `Shared`) |
 | `src/aead.rs` | Key derivation and AEAD helpers |
 | `src/sig.rs` | Dilithium signature helpers |
-| `src/net.rs` | Networking (Tokio) |
-| `docs/protocol.md` | Detailed protocol walkthrough |
+| `src/net.rs` | Async networking on Tokio |
+| `docs/protocol.md` | Full protocol walkthrough |
 
-## Getting started
+## ◈ Launch sequence
 
 ```bash
-# generate key pairs
-cargo run --bin gen-server-keys
-cargo run --bin gen-client-keys
-
-# run the handshake
-cargo run
+cargo run --bin gen-server-keys   # generate server key pair
+cargo run --bin gen-client-keys   # generate client key pair
+cargo run                         # run the handshake
 ```
 
-## Built with
+## ◈ Payload
 
-`pqcrypto-kyber` · `pqcrypto-dilithium` · `x25519-dalek` · `chacha20poly1305` · `hkdf` · `tokio` · `clap`
+`pqcrypto-kyber` · `pqcrypto-dilithium` · `x25519-dalek` · `chacha20poly1305` · `hkdf` · `sha2` · `tokio` · `clap`
 
-## Team
+---
 
-Built by [Tarek Kaadan](https://github.com/tarek-kaadan) with collaborators.
+<p align="center"><sub>CREW: <a href="https://github.com/tarek-kaadan">Tarek Kaadan</a> and collaborators · END OF TRANSMISSION</sub></p>
+<p align="center"><sub>3D lock emoji from <a href="https://github.com/microsoft/fluentui-emoji">Microsoft Fluent Emoji</a> (MIT License)</sub></p>
