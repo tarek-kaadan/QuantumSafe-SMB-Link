@@ -17,18 +17,18 @@ Run a small client shim next to your SMB app and a server next to your file shar
 
 ### Contents
 
-| | Section | |
-|---|---|---|
-| 01 | [Mission brief](#mission-brief) | What it is and why it exists |
-| 02 | [Launch sequence](#launch-sequence) | Quick start |
-| 03 | [Ship schematics](#ship-schematics) | Architecture |
-| 04 | [Comms protocol](#comms-protocol) | Handshake and wire format |
-| 05 | [Command console](#command-console) | CLI reference |
-| 06 | [Deflector shields](#deflector-shields) | Security model |
-| 07 | [Engineering bay](#engineering-bay) | Build, test and project layout |
-| 08 | [Flight rules](#flight-rules) | Coding standards |
-| 09 | [Star map](#star-map) | Roadmap |
-| 10 | [Open channel](#open-channel) | FAQ and troubleshooting |
+| | | Section | |
+|---|---|---|---|
+| <img src=".github/emoji/satellite.png" width="24" height="24" alt=""/> | 01 | [Mission brief](#mission-brief) | What it is and why it exists |
+| <img src=".github/emoji/rocket.png" width="24" height="24" alt=""/> | 02 | [Launch sequence](#launch-sequence) | Quick start |
+| <img src=".github/emoji/tools.png" width="24" height="24" alt=""/> | 03 | [Ship schematics](#ship-schematics) | Architecture |
+| <img src=".github/emoji/antenna.png" width="24" height="24" alt=""/> | 04 | [Comms protocol](#comms-protocol) | Handshake and wire format |
+| <img src=".github/emoji/laptop.png" width="24" height="24" alt=""/> | 05 | [Command console](#command-console) | CLI reference |
+| <img src=".github/emoji/shield.png" width="24" height="24" alt=""/> | 06 | [Deflector shields](#deflector-shields) | Security model |
+| <img src=".github/emoji/gear.png" width="24" height="24" alt=""/> | 07 | [Engineering bay](#engineering-bay) | Build, test and project layout |
+| <img src=".github/emoji/scroll.png" width="24" height="24" alt=""/> | 08 | [Flight rules](#flight-rules) | Coding standards |
+| <img src=".github/emoji/map.png" width="24" height="24" alt=""/> | 09 | [Star map](#star-map) | Roadmap |
+| <img src=".github/emoji/chat.png" width="24" height="24" alt=""/> | 10 | [Open channel](#open-channel) | FAQ and troubleshooting |
 
 <br/>
 
@@ -54,13 +54,13 @@ Your SMB client and server don't change at all. They just talk to the tunnel ins
 
 | | Feature | |
 |---|---|---|
-| 🔀 | **Hybrid key exchange** | Kyber-768 plus X25519, with a pq-only mode when you want it |
-| 🪪 | **Mutual authentication** | Both peers sign the transcript with pinned Dilithium2 keys |
-| 🧾 | **Transcript binding** | Keys are derived from a SHA-256 hash of every handshake byte, including the negotiated suite |
-| 🔐 | **Authenticated encryption** | ChaCha20-Poly1305 with separate keys per direction |
-| 🔁 | **Replay protection** | Frames must arrive with strictly increasing nonces |
-| ⚡ | **Async I/O** | Tokio, one task per connection and per direction |
-| 🧪 | **Built-in self-test** | `handshake-test` runs a full handshake in memory |
+| <img src=".github/emoji/shuffle.png" width="22" height="22" alt=""/> | **Hybrid key exchange** | Kyber-768 plus X25519, with a pq-only mode when you want it |
+| <img src=".github/emoji/id-card.png" width="22" height="22" alt=""/> | **Mutual authentication** | Both peers sign the transcript with pinned Dilithium2 keys |
+| <img src=".github/emoji/receipt.png" width="22" height="22" alt=""/> | **Transcript binding** | Keys are derived from a SHA-256 hash of every handshake byte, including the negotiated suite |
+| <img src=".github/emoji/lock.png" width="22" height="22" alt=""/> | **Authenticated encryption** | ChaCha20-Poly1305 with separate keys per direction |
+| <img src=".github/emoji/repeat.png" width="22" height="22" alt=""/> | **Replay protection** | Frames must arrive with strictly increasing nonces |
+| <img src=".github/emoji/bolt.png" width="22" height="22" alt=""/> | **Async I/O** | Tokio, one task per connection and per direction |
+| <img src=".github/emoji/test-tube.png" width="22" height="22" alt=""/> | **Built-in self-test** | `handshake-test` runs a full handshake in memory |
 
 <br/>
 
@@ -507,23 +507,25 @@ These rules apply to every change. A pull request that breaks one should say why
 <a id="star-map"></a>
 <img src=".github/section-09.svg" width="100%" alt="09 Star map: roadmap"/>
 
+<img src=".github/emoji/done.png" width="18" height="18" alt=""/> done &nbsp;·&nbsp; <img src=".github/emoji/planned.png" width="18" height="18" alt=""/> planned
+
 | Status | Item |
 |---|---|
-| ✅ | Hybrid Kyber-768 + X25519 handshake |
-| ✅ | Mutual Dilithium2 authentication over the full transcript |
-| ✅ | ChaCha20-Poly1305 framed tunnel with replay protection |
-| ✅ | Client and server modes for SMB forwarding |
-| ⬜ | Remove the demo `.bin` keys from the repo and add `*.sk` to `.gitignore` |
-| ⬜ | Bring the codebase to clean `cargo fmt` and `clippy -D warnings`, enforced in CI |
-| ⬜ | Handshake and idle timeouts |
-| ⬜ | Wipe key material from memory after use (`zeroize`) |
-| ⬜ | Clean shutdown without warning logs when a peer closes |
-| ⬜ | Rekeying for long-lived connections |
-| ⬜ | Migrate to ML-KEM-768 and ML-DSA (FIPS 203 / 204) |
-| ⬜ | Support several trusted client keys on one server |
-| ⬜ | Retire the legacy `gen-*-keys` binaries in favour of `keygen` |
-| ⬜ | Update `docs/protocol.md` to match the current protocol |
-| ⬜ | Add a license |
+| <img src=".github/emoji/done.png" width="20" height="20" alt=""/> | Hybrid Kyber-768 + X25519 handshake |
+| <img src=".github/emoji/done.png" width="20" height="20" alt=""/> | Mutual Dilithium2 authentication over the full transcript |
+| <img src=".github/emoji/done.png" width="20" height="20" alt=""/> | ChaCha20-Poly1305 framed tunnel with replay protection |
+| <img src=".github/emoji/done.png" width="20" height="20" alt=""/> | Client and server modes for SMB forwarding |
+| <img src=".github/emoji/planned.png" width="20" height="20" alt=""/> | Remove the demo `.bin` keys from the repo and add `*.sk` to `.gitignore` |
+| <img src=".github/emoji/planned.png" width="20" height="20" alt=""/> | Bring the codebase to clean `cargo fmt` and `clippy -D warnings`, enforced in CI |
+| <img src=".github/emoji/planned.png" width="20" height="20" alt=""/> | Handshake and idle timeouts |
+| <img src=".github/emoji/planned.png" width="20" height="20" alt=""/> | Wipe key material from memory after use (`zeroize`) |
+| <img src=".github/emoji/planned.png" width="20" height="20" alt=""/> | Clean shutdown without warning logs when a peer closes |
+| <img src=".github/emoji/planned.png" width="20" height="20" alt=""/> | Rekeying for long-lived connections |
+| <img src=".github/emoji/planned.png" width="20" height="20" alt=""/> | Migrate to ML-KEM-768 and ML-DSA (FIPS 203 / 204) |
+| <img src=".github/emoji/planned.png" width="20" height="20" alt=""/> | Support several trusted client keys on one server |
+| <img src=".github/emoji/planned.png" width="20" height="20" alt=""/> | Retire the legacy `gen-*-keys` binaries in favour of `keygen` |
+| <img src=".github/emoji/planned.png" width="20" height="20" alt=""/> | Update `docs/protocol.md` to match the current protocol |
+| <img src=".github/emoji/planned.png" width="20" height="20" alt=""/> | Add a license |
 
 <br/>
 
@@ -575,4 +577,4 @@ The tunnel forwards any TCP stream. SMB is the target, but you can point <code>-
 ---
 
 <p align="center"><sub>CREW: <a href="https://github.com/tarek-kaadan">Tarek Kaadan</a> · <a href="https://github.com/Ahmad-Abdellatif1">Ahmad Abdellatif</a> · END OF TRANSMISSION</sub></p>
-<p align="center"><sub>3D lock emoji from <a href="https://github.com/microsoft/fluentui-emoji">Microsoft Fluent Emoji</a> (MIT License)</sub></p>
+<p align="center"><sub>3D emoji from <a href="https://github.com/microsoft/fluentui-emoji">Microsoft Fluent Emoji</a> (MIT License)</sub></p>
